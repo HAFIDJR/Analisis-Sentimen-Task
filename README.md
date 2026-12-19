@@ -1,5 +1,7 @@
 # Analisis Sentimen Ulasan Pengguna Aplikasi Shopee Indonesia di Google Play Store
 
+[![Buka di Colab-style](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HAFIDJR/Analisis-Sentimen-Task/blob/arena/2b8ebfbb-analisis-sentimen-task/sentiment_analysis.ipynb) [![Scraping di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HAFIDJR/Analisis-Sentimen-Task/blob/arena/2b8ebfbb-analisis-sentimen-task/scraping.ipynb)
+
 Klasifikasi sentimen multikelas (Positif / Netral / Negatif) untuk ulasan pengguna
 aplikasi Shopee Indonesia menggunakan Machine Learning klasik dan Deep Learning —
 dari scraping mandiri hingga inference — sebagai proyek submission analisis sentimen
@@ -173,6 +175,8 @@ pip install -r requirements.txt
 ```
 
 ## Cara Menjalankan
+
+> **Google Colab:** ikuti panduan langkah demi langkah di [`CARA_MENJALANKAN_DI_COLAB.md`](CARA_MENJALANKAN_DI_COLAB.md) (pengaturan runtime GPU, clone ke Drive agar hasil persisten, urutan scraping → notebook → inference, dan troubleshooting).
 
 ### 1. Scraping (mandiri)
 
