@@ -1,0 +1,55 @@
+# Dependensi proyek Analisis Sentimen Shopee Indonesia
+# ---------------------------------------------------------------------------
+# Instalasi lokal (disarankan di dalam virtual environment khusus):
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Di Google Colab, TensorFlow/PyTorch/Transformers umumnya sudah terpasang
+# dari runtime; notebook hanya memasang paket ringan yang belum tersedia
+# (google-play-scraper, Sastrawi, emoji, wordcloud). Memasang seluruh file
+# ini di Colab dapat menurunkan versi paket bawaan — lakukan hanya bila paham
+# konsekuensinya.
+#
+# Rentang versi di bawah dipilih agar API klasik Keras 2 (Tokenizer,
+# pad_sequences, ModelCheckpoint) dan antarmuka Trainer Transformers tetap
+# tersedia. TensorFlow dikunci <2.16 karena kombinasi Keras 3 + NumPy 1.26
+# pada jalur tersebut memunculkan kegagalan callback yang teramati saat
+# pengujian; kode BiLSTM pada proyek ini telah diverifikasi berjalan pada
+# TensorFlow 2.15.x / Keras 2.15 dengan NumPy 1.26. Kombinasi TensorFlow + PyTorch memang berat; uji instalasi pada
+# environment Anda sebelum pelatihan panjang.
+# ---------------------------------------------------------------------------
+
+# --- Data collection & manipulasi data ---
+google-play-scraper>=4.2
+pandas>=2.0,<3.0
+numpy>=1.24,<2.0
+tqdm>=4.65
+
+# --- Visualisasi ---
+matplotlib>=3.7
+seaborn>=0.13
+wordcloud>=1.9
+
+# --- Preprocessing teks ---
+Sastrawi>=1.0.1
+emoji>=2.0
+nltk>=3.8
+
+# --- Machine Learning klasik ---
+scikit-learn>=1.3,<1.6
+scipy>=1.11
+joblib>=1.3
+
+# --- Deep Learning: BiLSTM (Keras) ---
+tensorflow>=2.13,<2.16
+
+# --- Deep Learning: IndoBERT (PyTorch + Hugging Face) ---
+torch>=2.0,<2.4
+transformers>=4.35,<4.46
+accelerate>=0.24
+datasets>=2.14
+safetensors>=0.4
+
+# --- Eksekusi notebook secara lokal ---
+jupyter>=1.0
+ipykernel>=6.25

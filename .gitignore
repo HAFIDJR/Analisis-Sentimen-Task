@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.ipynb_checkpoints
+
+# Artefak pelatihan besar (hasil dibangkitkan saat notebook dijalankan;
+# ukuran file model IndoBERT melebihi batas berkas GitHub)
+models/indobert_training/
+models/*.weights.h5
+models/indobert/*
+!models/indobert/.gitkeep
