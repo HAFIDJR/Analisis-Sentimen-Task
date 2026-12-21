@@ -11,3 +11,8 @@ models/indobert_training/
 models/*.weights.h5
 models/indobert/*
 !models/indobert/.gitkeep
+
+# Arsip submission lokal (dibuat package_submission.py; diunggah ke platform
+# submission, bukan disimpan di repositori)
+submission-analisis-sentimen-shopee.zip
+submission-analisis-sentimen-shopee/
