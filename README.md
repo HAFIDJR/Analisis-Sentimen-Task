@@ -207,6 +207,23 @@ python inference.py --model-type indobert --demo
 Pilihan `--model-type`: `svm`, `logistic_regression`, `bilstm`, `indobert`
 (juga dapat menunjuk path model kustom dengan `--model`).
 
+### Menyiapkan berkas submission (ZIP 1 folder)
+
+Setelah scraping dan notebook selesai dijalankan (termasuk **Run all** di Colab
+sehingga output sel tersimpan di `sentiment_analysis.ipynb`), validasi dan buat
+ZIP submission dengan satu perintah:
+
+```bash
+python package_submission.py           # validasi + buat ZIP bila semua kriteria utama PASS
+python package_submission.py --check   # validasi saja
+```
+
+Skrip memeriksa: notebook pelatihan, kode scraping (`.py`/`.ipynb`),
+`requirements.txt`, dataset CSV hasil scraping (minimal 3.000 baris),
+cell inference (opsional), dan keberadaan output eksekusi notebook.
+ZIP hanya dibuat bila seluruh kriteria utama terpenuhi; isinya satu folder
+`submission-analisis-sentimen-shopee/` yang siap diunggah.
+
 ## Kebutuhan Hardware
 
 - **Scraping & ML klasik:** CPU biasa cukup (RAM 4–8 GB disarankan).
