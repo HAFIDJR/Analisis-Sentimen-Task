@@ -7,6 +7,8 @@ aplikasi Shopee Indonesia menggunakan Machine Learning klasik dan Deep Learning 
 dari scraping mandiri hingga inference — sebagai proyek submission analisis sentimen
 berbahasa Indonesia.
 
+Dokumen pendamping: [`BUSINESS_CASE.md`](BUSINESS_CASE.md) memetakan proyek ini ke masalah bisnis nyata tingkat industri (monitoring pasca-rilis, prioritas CS & churn, prioritas fitur, efektivitas kampanye, ASO/reputasi Play Store, dan peringatan krisis).
+
 ## Deskripsi Proyek
 
 Proyek ini membangun pipeline end-to-end yang sepenuhnya dapat dijalankan ulang:
@@ -221,7 +223,7 @@ python package_submission.py --check   # validasi saja
 Skrip memeriksa: notebook pelatihan, kode scraping (`.py`/`.ipynb`),
 `requirements.txt`, dataset CSV hasil scraping (minimal 3.000 baris),
 cell inference (opsional), dan keberadaan output eksekusi notebook.
-ZIP hanya dibuat bila seluruh kriteria utama terpenuhi; isinya satu folder
+ZIP hanya dibuat bila seluruh kriteria utama terpenuhi (opsi `--force` tersedia hanya untuk membuat pratinjau ZIP yang tidak lengkap — jangan diunggah); isinya satu folder
 `submission-analisis-sentimen-shopee/` yang siap diunggah.
 
 ## Kebutuhan Hardware

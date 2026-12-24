@@ -17,6 +17,9 @@ saat pengiriman.
 Penggunaan:
     python package_submission.py                 # validasi + buat ZIP
     python package_submission.py --check         # validasi saja, tanpa ZIP
+    python package_submission.py --force
+        # buat ZIP meski validasi gagal (ZIP TIDAK LENGKAP — hanya untuk
+        # pratinjau struktur; jangan diunggah sebagai submission final)
     python package_submission.py --include-indobert
         # ikutkan folder models/indobert/ (ukuran ratusan MB; mode default
         # mengecualikannya karena melebihi batas ukuran berkas umum)
@@ -217,6 +220,9 @@ def main() -> int:
         description="Validasi berkas submission dan buat ZIP 1 folder.")
     parser.add_argument("--check", action="store_true",
                         help="Hanya validasi, tidak membuat ZIP")
+    parser.add_argument("--force", action="store_true",
+                        help="Buat ZIP meski ada kriteria FAIL (ZIP tidak lengkap; "
+                             "jangan diunggah sebagai submission final)")
     parser.add_argument("--include-indobert", action="store_true",
                         help="Ikutkan folder models/indobert/ (ratusan MB)")
     args = parser.parse_args()
@@ -229,17 +235,26 @@ def main() -> int:
         print("\nMode --check: ZIP tidak dibuat.")
         return 0 if main_ok else 1
 
-    if not main_ok:
+    if not main_ok and not args.force:
         print("\n❌ Belum semua kriteria utama terpenuhi — ZIP tidak dibuat. "
               "Lengkapi item FAIL di atas (jalankan scraping dan "
               "Runtime → Run all pada notebook di Colab), lalu jalankan lagi.")
         return 1
+    if not main_ok and args.force:
+        print("\n⚠️  MODE --force: validasi GAGAL pada item di atas, tetapi ZIP "
+              "tetap dibuat sesuai permintaan. ZIP ini TIDAK LENGKAP dan "
+              "JANGAN diunggah sebagai submission final sebelum dataset CSV "
+              "dan output eksekusi notebook dilengkapi.")
 
     zip_path = create_zip(ROOT, include_indobert=args.include_indobert)
     size_mb = zip_path.stat().st_size / (1024 * 1024)
-    print(f"\n✅ ZIP submission dibuat: {zip_path.name} ({size_mb:.1f} MB)")
+    print(f"\n✅ ZIP dibuat: {zip_path.name} ({size_mb:.1f} MB)")
     print(f"   Berisi satu folder: {ZIP_FOLDER}/")
-    print("   Unggah berkas ZIP ini sebagai berkas submission Anda.")
+    if main_ok:
+        print("   Unggah berkas ZIP ini sebagai berkas submission Anda.")
+    else:
+        print("   ⚠️ ZIP pratinjau TIDAK LENGKAP (mode --force) — lengkapi item FAIL "
+              "lalu jalankan ulang tanpa --force sebelum mengunggahnya.")
     return 0
 
 
